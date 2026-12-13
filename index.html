@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff8f5">
+  <title>Sebuah Permintaan Maaf</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Georgia, "Times New Roman", serif;
+      color: #493b3b;
+      background: #fff8f5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(ellipse at 12% 18%, #f9e3e3 0, transparent 34%),
+        radial-gradient(ellipse at 88% 82%, #f7e9d8 0, transparent 32%),
+        #fff8f5;
+    }
+
+    main {
+      width: min(100%, 560px);
+      padding: clamp(32px, 8vw, 64px);
+      border: 1px solid #f1dfd8;
+      border-radius: 28px;
+      background: rgb(255 255 255 / 88%);
+      box-shadow: 0 24px 70px rgb(102 65 65 / 10%);
+      text-align: center;
+      animation: appear 700ms ease-out both;
+    }
+
+    .flower {
+      display: inline-grid;
+      width: 68px;
+      height: 68px;
+      place-items: center;
+      border-radius: 50%;
+      background: #fff0ed;
+      font-size: 30px;
+    }
+
+    .eyebrow {
+      margin: 24px 0 10px;
+      color: #b66c70;
+      font: 700 12px/1.4 Arial, sans-serif;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      color: #6b4448;
+      font-size: clamp(36px, 8vw, 52px);
+      font-weight: 400;
+      line-height: 1.12;
+    }
+
+    .divider {
+      width: 48px;
+      height: 1px;
+      margin: 26px auto;
+      background: #d7a2a0;
+    }
+
+    .message {
+      margin: 0;
+      color: #665858;
+      font-size: 17px;
+      line-height: 1.85;
+    }
+
+    .signature {
+      margin: 28px 0 0;
+      color: #9a6b6c;
+      font-size: 16px;
+      font-style: italic;
+    }
+
+    button {
+      margin-top: 30px;
+      padding: 13px 22px;
+      border: 0;
+      border-radius: 999px;
+      background: #a95f65;
+      color: white;
+      cursor: pointer;
+      font: 600 14px Arial, sans-serif;
+      transition: background 180ms ease, transform 180ms ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      background: #914e54;
+    }
+
+    button:focus-visible {
+      outline: 3px solid #e8b8b4;
+      outline-offset: 4px;
+    }
+
+    .code-form {
+      display: grid;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .code-form label {
+      color: #665858;
+      font: 14px Arial, sans-serif;
+    }
+
+    .code-form input {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1px solid #e5cbc5;
+      border-radius: 12px;
+      background: #fffdfc;
+      color: #493b3b;
+      font: 18px Arial, sans-serif;
+      letter-spacing: 0.3em;
+      text-align: center;
+    }
+
+    .code-form input:focus-visible {
+      outline: 3px solid #e8b8b4;
+      outline-offset: 2px;
+    }
+
+    .code-form button {
+      margin-top: 4px;
+    }
+
+    #code-error {
+      min-height: 1.5em;
+      margin: 0;
+      color: #a13d48;
+      font: 14px/1.5 Arial, sans-serif;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    #reply {
+      min-height: 1.5em;
+      margin: 16px 0 0;
+      color: #80585a;
+      font: italic 14px/1.6 Arial, sans-serif;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main id="lock-screen">
+    <div class="flower" aria-hidden="true">🔒</div>
+    <p class="eyebrow">Halaman pribadi</p>
+    <h1>Masukkan kode</h1>
+    <p class="message">Isi kode untuk melihat pesannya.</p>
+    <form class="code-form" id="code-form">
+      <label for="access-code">Kode akses</label>
+      <input
+        id="access-code"
+        name="access-code"
+        type="password"
+        inputmode="numeric"
+        autocomplete="off"
+        maxlength="6"
+        required
+        autofocus
+        aria-describedby="code-error"
+      >
+      <button type="submit">Buka pesan &amp; putar musik</button>
+      <p id="code-error" aria-live="polite"></p>
+    </form>
+  </main>
+  <main id="apology" hidden>
+    <div class="flower" aria-hidden="true">🌷</div>
+    <p class="eyebrow">Dari hati yang tulus</p>
+    <h1 tabindex="-1">Maaf, ya.</h1>
+    <div class="divider" aria-hidden="true"></div>
+    <p class="message">
+      Aku sadar sikapku mungkin sudah membuatmu kecewa atau terluka.
+      Aku sungguh minta maaf. Seharusnya aku bisa lebih memahami
+      perasaanmu dan berpikir lebih baik sebelum bertindak.
+      <br><br>
+      Aku tidak ingin mencari alasan. Aku hanya ingin kamu tahu bahwa
+      aku menyesal, dan aku akan berusaha memperbaiki diri.
+      Kamu tidak harus langsung memaafkanku—aku siap mendengarkan
+      kapan pun kamu merasa nyaman.
+    </p>
+    <p class="signature">Dengan tulus, aku</p>
+    <button type="button" id="talk-button">Aku siap mendengarkan</button>
+    <p id="reply" aria-live="polite"></p>
+  </main>
+  <audio id="background-music" preload="none" loop>
+    <source src="lagu.mp3" type="audio/mp4">
+  </audio>
+  <script>
+    const accessCode = "011225";
+    const codeForm = document.querySelector("#code-form");
+    const codeInput = document.querySelector("#access-code");
+    const codeError = document.querySelector("#code-error");
+    const lockScreen = document.querySelector("#lock-screen");
+    const apology = document.querySelector("#apology");
+    const backgroundMusic = document.querySelector("#background-music");
+    const talkButton = document.querySelector("#talk-button");
+    const reply = document.querySelector("#reply");
+    let musicLoadTimeout;
+
+    backgroundMusic.addEventListener("playing", () => {
+      clearTimeout(musicLoadTimeout);
+      reply.textContent = "Musik sedang diputar.";
+    });
+
+    backgroundMusic.addEventListener("error", () => {
+      clearTimeout(musicLoadTimeout);
+      reply.textContent = "Pesan terbuka, tetapi lagu tidak dapat dimuat. Periksa file lagu.mp3 dan format audionya.";
+    });
+
+    codeForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      if (codeInput.value !== accessCode) {
+        codeError.textContent = "Kode yang dimasukkan belum tepat. Coba lagi.";
+        codeInput.select();
+        return;
+      }
+
+      lockScreen.hidden = true;
+      apology.hidden = false;
+      apology.querySelector("h1").focus();
+      reply.textContent = "Sedang memuat musik...";
+      musicLoadTimeout = setTimeout(() => {
+        if (backgroundMusic.readyState === 0) {
+          reply.textContent = "Musik belum berhasil dimuat. File ini berformat M4A/AAC; pastikan browser mendukungnya.";
+        }
+      }, 5000);
+      backgroundMusic.play()
+        .catch(() => {
+          clearTimeout(musicLoadTimeout);
+          reply.textContent = "Pesan terbuka, tetapi musik tidak dapat diputar. Pastikan lagu.mp3 ada di folder yang sama dan format audionya didukung browser.";
+        });
+    });
+
+    talkButton.addEventListener("click", () => {
+      reply.textContent = "Terima kasih sudah membaca. Aku akan mendengarkan tanpa menyela.";
+      talkButton.textContent = "Terima kasih";
+      talkButton.disabled = true;
+    });
+  </script>
+</body>
+</html>
